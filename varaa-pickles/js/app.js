@@ -262,6 +262,7 @@ function showOrdersGuest() {
 // ── AUTH STATE (customer page) ──────────────────────────────
 auth.onAuthStateChanged(function (user) {
   renderAuthArea(user);
+  updateNavbarAccountLink(user);
   if (user) {
     showToast("Welcome, " + user.displayName.split(" ")[0] + "! 👋");
     loadUserOrders(user.uid);
@@ -270,6 +271,20 @@ auth.onAuthStateChanged(function (user) {
   }
   updateCheckoutBtn();
 });
+
+function updateNavbarAccountLink(user) {
+  var accountLink = document.getElementById("account-link");
+  var signinBtn = document.getElementById("signin-btn");
+  if (!accountLink || !signinBtn) return;
+  
+  if (user) {
+    accountLink.style.display = "inline-block";
+    signinBtn.style.display = "none";
+  } else {
+    accountLink.style.display = "none";
+    signinBtn.style.display = "inline-block";
+  }
+}
 
 function renderAuthArea(user) {
   var area = document.getElementById("auth-area");
@@ -314,7 +329,70 @@ function showTab(tabId, btn) {
   btn.classList.add("active");
 }
 
+// ── HAMBURGER MENU ──────────────────────────────────────────
+function toggleNavMenu() {
+  var navLinks = document.getElementById("nav-links");
+  if (navLinks) {
+    navLinks.classList.toggle("open");
+  }
+}
+
+// Close menu when a link is clicked
+document.addEventListener("DOMContentLoaded", function () {
+  var navLinks = document.getElementById("nav-links");
+  if (navLinks) {
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+      });
+    });
+  }
+});
+
+// ── BACK-TO-TOP BUTTON ──────────────────────────────────────
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+window.addEventListener("scroll", function () {
+  var btn = document.getElementById("back-to-top");
+  if (!btn) return;
+  
+  if (window.scrollY > 400) {
+    btn.classList.remove("hide");
+    btn.classList.add("show");
+  } else {
+    btn.classList.add("hide");
+    btn.classList.remove("show");
+  }
+});
+
+// ── SCROLL REVEAL ANIMATION ─────────────────────────────────
+function initScrollReveal() {
+  if (!("IntersectionObserver" in window)) {
+    // Fallback for older browsers
+    document.querySelectorAll(".menu-item").forEach(function (el) {
+      el.classList.add("reveal");
+    });
+    return;
+  }
+  
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("reveal");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+  
+  document.querySelectorAll(".menu-item").forEach(function (el) {
+    observer.observe(el);
+  });
+}
+
 // ── INIT ────────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", function () {
   renderCart();
+  initScrollReveal();
 });

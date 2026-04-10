@@ -319,6 +319,15 @@ nav {
 .menu-grid  { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
 .menu-item  { background: var(--dark-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px; transition: border-color 0.2s, box-shadow 0.2s; }
 
+.menu-item-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  background: #2a1000;
+}
+
 .item-image {
   width: 80%;
   height: 70px;
@@ -560,17 +569,122 @@ footer p { color: var(--muted); font-size: 0.85rem; }
 .state-msg { text-align: center; padding: 60px 0; color: var(--muted); }
 .state-msg .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
 
+/* ── BACK-TO-TOP BUTTON ───────────────────────────────────── */
+#back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  background: var(--spice);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 250;
+  transition: background 0.25s, transform 0.2s, opacity 0.3s;
+  box-shadow: 0 4px 16px rgba(184,76,10,0.3);
+}
+#back-to-top:hover { background: #d05a12; transform: translateY(-3px); box-shadow: 0 6px 24px rgba(184,76,10,0.45); }
+#back-to-top.show  { display: flex; opacity: 1; }
+#back-to-top.hide  { display: flex; opacity: 0; pointer-events: none; }
+
+/* ── WHATSAPP FLOATING BUTTON ─────────────────────────────── */
+#whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 90px;
+  width: 56px;
+  height: 56px;
+  background: #25D366;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 250;
+  transition: background 0.25s, transform 0.2s;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.35);
+  text-decoration: none;
+}
+#whatsapp-float:hover { background: #1ebe5a; transform: scale(1.1); }
+
+/* ── HAMBURGER MENU ───────────────────────────────────────── */
+.hamburger-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--gold);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 8px;
+  line-height: 1;
+  z-index: 250;
+}
+.hamburger-btn:hover { color: var(--text-light); }
+
+/* ── SCROLL REVEAL ANIMATION ──────────────────────────────── */
+.menu-item.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.menu-item:not(.reveal) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
 /* ── RESPONSIVE ───────────────────────────────────────────── */
 @media (max-width: 768px) {
-  .nav-links { display: none; }
+  .hamburger-btn { display: block; }
+  .nav-links { 
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: rgba(26,10,0,0.98);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    list-style: none;
+    z-index: 190;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a {
+    display: block;
+    padding: 16px 5%;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.95rem;
+  }
+  .nav-right {
+    position: absolute;
+    top: 12px;
+    right: 5%;
+    flex-direction: row;
+  }
   .cart-drawer { width: 100vw; }
   .modal-box { padding: 28px 20px; }
   .detail-grid { grid-template-columns: 1fr; }
   .order-header { grid-template-columns: auto 1fr auto auto; }
   .order-meta-right { display: none; }
+  #back-to-top { bottom: 100px; right: 16px; width: 44px; height: 44px; font-size: 1.2rem; }
+  #whatsapp-float { bottom: 30px; right: 16px; width: 50px; height: 50px; font-size: 1.4rem; }
 }
 @media (max-width: 480px) {
   .hero h1 { font-size: 2.2rem; }
   .btn-primary, .btn-outline { padding: 12px 22px; font-size: 0.9rem; }
   .admin-main { padding: 24px 4%; }
+  #back-to-top { width: 40px; height: 40px; font-size: 1rem; bottom: 90px; }
+  #whatsapp-float { width: 44px; height: 44px; font-size: 1.2rem; }
 }

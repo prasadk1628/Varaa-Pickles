@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | Varaa Pickles</title>
+  <meta name="description" content="Manage your Varaa Pickles account, view order history, and save delivery addresses.">
+  <link rel="canonical" href="https://varaapickles.netlify.app/account.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .account-section { padding: 40px; background: var(--dark-card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 24px; }
+    .account-section h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+    .profile-card { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; }
+    .profile-card img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+    .profile-info h3 { font-size: 1.2rem; font-weight: 700; color: var(--text-light); margin: 0 0 8px 0; }
+    .profile-info p { color: var(--muted); margin: 4px 0; font-size: 0.95rem; }
+    .order-card { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 16px; }
+    .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .order-id { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+    .order-date { color: var(--muted); font-size: 0.9rem; }
+    .order-items { color: var(--text-light); margin: 12px 0; line-height: 1.6; font-size: 0.95rem; }
+    .order-total { font-weight: 700; color: var(--gold); font-size: 1.05rem; margin: 8px 0; }
+    .order-address { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 7px; }
+    .form-group input, .form-group textarea { width: 100%; background: rgba(26,10,0,0.6); border: 1px solid var(--border); color: var(--text-light); padding: 11px 14px; border-radius: 8px; font-family: 'Lato', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .guest-signin { text-align: center; padding: 80px 40px; background: var(--dark-card); border: 1px solid var(--border); border-radius: 12px; }
+    .guest-signin .signin-icon { font-size: 4rem; margin-bottom: 20px; }
+    .guest-signin h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); margin-bottom: 16px; }
+    .guest-signin p { color: var(--muted); margin-bottom: 30px; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ─────────────────────────────────────────── -->
+  <nav>
+    <a class="nav-logo" href="index.html"><span>V</span>araa Pickles</a>
+    <button class="hamburger-btn" id="hamburger-btn" onclick="toggleNavMenu()">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+      <div id="auth-area">
+        <a href="account.html" class="sign-in-btn" id="account-link" style="display: none;">My Account</a>
+        <button class="sign-in-btn" id="signin-btn" onclick="signInWithGoogle()">Sign In</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── PAGE HEADER ────────────────────────────────────── -->
+  <section style="padding: 120px 5% 60px; text-align: center; background: linear-gradient(135deg, rgba(184,76,10,0.05) 0%, transparent 100%);">
+    <h1 style="font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: var(--text-light); margin-bottom: 16px;">My Account</h1>
+  </section>
+
+  <!-- ── MAIN CONTENT ────────────────────────────────────── -->
+  <section style="padding: 60px 5%; max-width: 1000px; margin: 0 auto;">
+    
+    <!-- Guest Sign In -->
+    <div id="guest-area">
+      <div class="guest-signin">
+        <div class="signin-icon">🔓</div>
+        <h2>Sign In to Your Account</h2>
+        <p>View your order history, save delivery addresses, and manage your account.</p>
+        <button class="btn-primary" onclick="signInWithGoogle()">Sign In with Google</button>
+      </div>
+    </div>
+
+    <!-- Signed In Content -->
+    <div id="account-area" style="display: none;">
+      
+      <!-- Profile Card -->
+      <div class="account-section">
+        <h2>👤 Your Profile</h2>
+        <div class="profile-card">
+          <img id="profile-photo" src="" alt="Profile">
+          <div class="profile-info">
+            <h3 id="profile-name"></h3>
+            <p id="profile-email"></p>
+            <button class="btn-outline" onclick="signOut()" style="margin-top: 12px; padding: 8px 20px; font-size: 0.9rem;">Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Orders -->
+      <div class="account-section">
+        <h2>📦 My Orders</h2>
+        <div id="orders-list"></div>
+      </div>
+
+      <!-- Delivery Address -->
+      <div class="account-section">
+        <h2>📍 Delivery Address</h2>
+        <form onsubmit="saveAddress(event)">
+          <div class="form-group">
+            <label for="addr-field">Default Delivery Address</label>
+            <textarea id="addr-field" rows="4" placeholder="House No., Street, Area, City..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Save Address</button>
+        </form>
+        <div id="address-saved" style="margin-top: 16px; color: #4ade80; display: none;">✓ Address saved successfully!</div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-logo">Varaa Pickles</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <p>© 2025 Varaa Pickles, Hyderabad. Handcrafted with ❤️</p>
+  </footer>
+
+  <!-- ── CART ────────────────────────────────────────────── -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>🛒 Your Cart</h3>
+      <button class="cart-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items-list"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total</span>
+        <span id="cart-total">₹0</span>
+      </div>
+      <p id="cart-login-note"></p>
+      <button id="checkout-btn" onclick="openOrderModal()" disabled>Place Order</button>
+    </div>
+  </div>
+
+  <!-- ── ORDER MODAL ─────────────────────────────────────– -->
+  <div id="order-modal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeOrderModal()">✕</button>
+      <h3>Confirm Your Order</h3>
+      <p class="modal-sub">Fill in your delivery details to place the order.</p>
+      <div class="modal-summary" id="modal-summary"></div>
+      <div class="form-group">
+        <label for="addr-input">Delivery Address</label>
+        <textarea id="addr-input" rows="3" placeholder="House No., Street, Area, City..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="phone-input">Phone Number</label>
+        <input type="tel" id="phone-input" placeholder="+91 XXXXX XXXXX">
+      </div>
+      <button id="confirm-order-btn" onclick="placeOrder()">✓ Place Order</button>
+    </div>
+  </div>
+
+  <!-- ── TOAST ───────────────────────────────────────────── -->
+  <div id="toast"></div>
+  <!-- ── FLOATING BUTTONS ──────────────────────────────────── -->
+  <button id="back-to-top" onclick="scrollToTop()">▲</button>
+  <a id="whatsapp-float" href="https://wa.me/919550509272?text=Hi!%20I%20want%20to%20order%20Varaa%20Pickles." target="_blank">💬</a>
+  <!-- ── SCRIPTS ─────────────────────────────────────────– -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/account.js"></script>
+
+</body>
+</html>

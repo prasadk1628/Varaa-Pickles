@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Varaa Pickles | Authentic Homemade Hyderabadi Pickles</title>
+  <meta name="description" content="Learn about Varaa Pickles — a homemade pickle business from Hyderabad making traditional recipes with no preservatives since generations.">
+  <link rel="canonical" href="https://varaapickles.netlify.app/about.html">
+  <meta property="og:title" content="About Varaa Pickles | Authentic Homemade Pickles">
+  <meta property="og:description" content="Discover the story behind Varaa Pickles — traditional Hyderabadi pickles made with family recipes, no preservatives.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://varaapickles.netlify.app/about.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long do your pickles last?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to 6 months when stored in a cool dry place"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you use preservatives?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, we use traditional oil-based preservation methods"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you deliver outside Hyderabad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Currently Hyderabad only, expanding soon"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I place bulk orders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, contact us on WhatsApp for bulk pricing"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- ── NAVBAR ─────────────────────────────────────────── -->
+  <nav>
+    <a class="nav-logo" href="index.html"><span>V</span>araa Pickles</a>
+    <button class="hamburger-btn" id="hamburger-btn" onclick="toggleNavMenu()">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Cart
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+      <div id="auth-area">
+        <a href="account.html" class="sign-in-btn" id="account-link" style="display: none;">My Account</a>
+        <button class="sign-in-btn" id="signin-btn" onclick="signInWithGoogle()">Sign In</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── PAGE HEADER ────────────────────────────────────── -->
+  <section style="padding: 120px 5% 60px; text-align: center; background: linear-gradient(135deg, rgba(184,76,10,0.05) 0%, transparent 100%);">
+    <h1 style="font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: var(--text-light); margin-bottom: 16px;">About Varaa Pickles</h1>
+    <p style="font-size: 1.1rem; color: var(--muted); max-width: 600px; margin: 0 auto; font-weight: 300;">The story of tradition, passion, and authentic Hyderabadi flavours.</p>
+  </section>
+
+  <!-- ── OUR STORY ───────────────────────────────────────– -->
+  <section style="padding: 80px 5%; max-width: 1100px; margin: 0 auto;">
+    <div class="section-head">
+      <span class="eyebrow">Our Story</span>
+      <h2>A Family Legacy</h2>
+      <span class="gold-line"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;">
+      <div>
+        <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-light); margin-bottom: 16px;">Varaa Pickles began as a family passion project rooted in generations of pickle-making tradition from Hyderabad. For over two decades, our family has perfected recipes passed down through time, using only the finest ingredients and time-honored preservation methods.</p>
+        <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-light); margin-bottom: 16px;">What started in a small kitchen has grown into a mission: to bring authentic, homemade Hyderabadi pickles to food lovers across the city who appreciate quality, authenticity, and tradition. Every jar we make carries the love and expertise of our family recipe keepers.</p>
+        <p style="font-size: 1.05rem; line-height: 1.8; color: var(--text-light);">Today, Varaa Pickles represents more than just a product — it's a commitment to preserving culinary heritage while meeting modern standards of quality and safety. We believe that true flavor comes from passion, not preservatives.</p>
+      </div>
+      <div style="text-align: center; font-size: 5rem; color: var(--spice); opacity: 0.2;">🫙</div>
+    </div>
+  </section>
+
+  <!-- ── HOW WE MAKE THEM ─────────────────────────────── -->
+  <section style="padding: 80px 5%; max-width: 1100px; margin: 0 auto; background: rgba(26,10,0,0.3);">
+    <div class="section-head">
+      <span class="eyebrow">Our Craft</span>
+      <h2>How We Make Them</h2>
+      <span class="gold-line"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+      <div style="background: var(--dark-card); border: 1px solid var(--border); padding: 32px; border-radius: 12px; text-align: center;">
+        <div style="font-size: 2.5rem; margin-bottom: 16px;">🌶</div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">Stone-Ground Spices</h3>
+        <p style="color: var(--muted); line-height: 1.6;">We grind all spices fresh in small batches using traditional stone-grinding methods to preserve their authentic flavor and aroma.</p>
+      </div>
+      <div style="background: var(--dark-card); border: 1px solid var(--border); padding: 32px; border-radius: 12px; text-align: center;">
+        <div style="font-size: 2.5rem; margin-bottom: 16px;">🫙</div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">Hand-Packed Jars</h3>
+        <p style="color: var(--muted); line-height: 1.6;">Each jar is hand-packed with care and attention to detail, ensuring quality and consistency in every batch.</p>
+      </div>
+      <div style="background: var(--dark-card); border: 1px solid var(--border); padding: 32px; border-radius: 12px; text-align: center;">
+        <div style="font-size: 2.5rem; margin-bottom: 16px;">🌾</div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">Natural Preservation</h3>
+        <p style="color: var(--muted); line-height: 1.6;">We use only natural oil-based preservation methods — no artificial chemicals, colors, or preservatives ever added.</p>
+      </div>
+      <div style="background: var(--dark-card); border: 1px solid var(--border); padding: 32px; border-radius: 12px; text-align: center;">
+        <div style="font-size: 2.5rem; margin-bottom: 16px;">✓</div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">Quality Control</h3>
+        <p style="color: var(--muted); line-height: 1.6;">Every batch is taste-tested and checked for consistency and safety to meet our strict quality standards.</p>
+      </div>
+      <div style="background: var(--dark-card); border: 1px solid var(--border); padding: 32px; border-radius: 12px; text-align: center;">
+        <div style="font-size: 2.5rem; margin-bottom: 16px;">🚚</div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">Fresh Delivery</h3>
+        <p style="color: var(--muted); line-height: 1.6;">We deliver your order fresh to your doorstep in Hyderabad, made only after you place your order.</p>
+      </div>
+      <div style="background: var(--dark-card); border: 1px solid var(--border); padding: 32px; border-radius: 12px; text-align: center;">
+        <div style="font-size: 2.5rem; margin-bottom: 16px;">❤️</div>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">Made with Love</h3>
+        <p style="color: var(--muted); line-height: 1.6;">Every jar is made with the same passion and care that our grandmothers put into their kitchen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHY CHOOSE US ────────────────────────────────── -->
+  <section style="padding: 80px 5%; max-width: 1100px; margin: 0 auto;">
+    <div class="section-head">
+      <span class="eyebrow">Our Promise</span>
+      <h2>Why Choose Varaa Pickles</h2>
+      <span class="gold-line"></span>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+      <div style="padding: 32px; border-left: 4px solid var(--gold);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">✓ No Preservatives, Ever</h3>
+        <p style="color: var(--muted); line-height: 1.7;">We never use artificial preservatives, colors, or additives. Our traditional oil-based preservation keeps pickles fresh and delicious for months.</p>
+      </div>
+      <div style="padding: 32px; border-left: 4px solid var(--gold);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">✓ Authentic Hyderabadi Recipes</h3>
+        <p style="color: var(--muted); line-height: 1.7;">Our recipes are original, family-tested, and passed down through generations. You're tasting real Hyderabadi tradition.</p>
+      </div>
+      <div style="padding: 32px; border-left: 4px solid var(--gold);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">✓ Made Fresh to Order</h3>
+        <p style="color: var(--muted); line-height: 1.7;">We don't store pickles for long periods. Your order is made fresh after you place it, ensuring maximum quality and flavor.</p>
+      </div>
+      <div style="padding: 32px; border-left: 4px solid var(--gold);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">✓ Premium Ingredients</h3>
+        <p style="color: var(--muted); line-height: 1.7;">We source only the finest ingredients — fresh vegetables, premium spices, and pure oil — for the best taste.</p>
+      </div>
+      <div style="padding: 32px; border-left: 4px solid var(--gold);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">✓ Fast Home Delivery</h3>
+        <p style="color: var(--muted); line-height: 1.7;">We deliver across Hyderabad quickly. Order via WhatsApp or our website for fast, hassle-free delivery to your doorstep.</p>
+      </div>
+      <div style="padding: 32px; border-left: 4px solid var(--gold);">
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--gold); margin-bottom: 12px;">✓ Fair Pricing</h3>
+        <p style="color: var(--muted); line-height: 1.7;">We price our pickles fairly based on ingredients and effort. No markup, just honest quality at honest prices.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ SECTION ─────────────────────────────────── -->
+  <section style="padding: 80px 5%; max-width: 900px; margin: 0 auto; background: rgba(26,10,0,0.3);">
+    <div class="section-head">
+      <span class="eyebrow">Questions?</span>
+      <h2>Frequently Asked Questions</h2>
+      <span class="gold-line"></span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div style="background: var(--dark-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; cursor: pointer;" onclick="toggleFAQ(this)">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); margin: 0;">How long do your pickles last?</h3>
+          <span style="font-size: 1.2rem; color: var(--muted);">+</span>
+        </div>
+        <p style="color: var(--muted); margin: 12px 0 0 0; display: none; line-height: 1.6;">Up to 6 months when stored in a cool dry place. Keep the jar sealed and away from direct sunlight for best results.</p>
+      </div>
+      <div style="background: var(--dark-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; cursor: pointer;" onclick="toggleFAQ(this)">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); margin: 0;">Do you use preservatives?</h3>
+          <span style="font-size: 1.2rem; color: var(--muted);">+</span>
+        </div>
+        <p style="color: var(--muted); margin: 12px 0 0 0; display: none; line-height: 1.6;">No, we use traditional oil-based preservation methods. Our pickles are preserved naturally using pure oil and traditional techniques, with no artificial preservatives or chemicals.</p>
+      </div>
+      <div style="background: var(--dark-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; cursor: pointer;" onclick="toggleFAQ(this)">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); margin: 0;">Do you deliver outside Hyderabad?</h3>
+          <span style="font-size: 1.2rem; color: var(--muted);">+</span>
+        </div>
+        <p style="color: var(--muted); margin: 12px 0 0 0; display: none; line-height: 1.6;">Currently Hyderabad only, expanding soon. We're working on expanding to other cities very soon. Follow us on WhatsApp for updates!</p>
+      </div>
+      <div style="background: var(--dark-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; cursor: pointer;" onclick="toggleFAQ(this)">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold); margin: 0;">Can I place bulk orders?</h3>
+          <span style="font-size: 1.2rem; color: var(--muted);">+</span>
+        </div>
+        <p style="color: var(--muted); margin: 12px 0 0 0; display: none; line-height: 1.6;">Yes, contact us on WhatsApp for bulk pricing. We offer special pricing for bulk orders and corporate gifting. Reach out to us for a custom quote!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-logo">Varaa Pickles</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <p>© 2025 Varaa Pickles, Hyderabad. Handcrafted with ❤️</p>
+  </footer>
+
+  <!-- ── TOAST ───────────────────────────────────────────── -->
+  <div id="toast"></div>
+
+  <!-- ── SCRIPTS ─────────────────────────────────────────– -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    function toggleFAQ(element) {
+      var p = element.querySelector('p');
+      var span = element.querySelector('span');
+      if (p.style.display === 'none') {
+        p.style.display = 'block';
+        span.textContent = '−';
+      } else {
+        p.style.display = 'none';
+        span.textContent = '+';
+      }
+    }
+  </script>
+
+  <!-- ── FLOATING BUTTONS ──────────────────────────────────── -->
+  <button id="back-to-top" onclick="scrollToTop()">▲</button>
+  <a id="whatsapp-float" href="https://wa.me/919550509272?text=Hi!%20I%20want%20to%20order%20Varaa%20Pickles." target="_blank">💬</a>
+
+</body>
+</html>
