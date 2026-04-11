@@ -76,16 +76,19 @@
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
-    <div class="nav-right">
-      <button class="cart-btn" onclick="toggleCart()">
-        🛒 Cart
-        <span class="cart-badge" id="cart-count">0</span>
-      </button>
-      <div id="auth-area">
-        <a href="account.html" class="sign-in-btn" id="account-link" style="display: none;">My Account</a>
-        <button class="sign-in-btn" id="signin-btn" onclick="signInWithGoogle()">Sign In</button>
-      </div>
-    </div>
+    function renderAuthArea(user) {
+  var area = document.getElementById("auth-area");
+  if (!area) return;
+  if (!user) {
+    area.innerHTML = '<button class="sign-in-btn" onclick="signInWithGoogle()">Sign In</button>';
+    return;
+  }
+  area.innerHTML =
+    '<a href="account.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;">' +
+      '<img src="' + (user.photoURL || "") + '" style="width:32px;height:32px;border-radius:50%;border:2px solid var(--gold);border-radius:50%;" onerror="this.style.display=\'none\'">' +
+      '<span style="color:var(--text-light);font-size:0.88rem;font-weight:700;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + user.displayName.split(" ")[0] + '</span>' +
+    '</a>';
+}
   </nav>
 
   <!-- ── HERO ───────────────────────────────────────────── -->
@@ -270,8 +273,8 @@
           <div class="price-row"><span class="price-chip">250g — <strong>₹125</strong></span><span class="price-chip">500g — <strong>₹230</strong></span><span class="price-chip">1kg — <strong>₹440</strong></span></div>
           <div class="item-controls"><select class="size-select"><option value="250">250g — ₹125</option><option value="500">500g — ₹230</option><option value="1000">1kg — ₹440</option></select><button class="add-btn" onclick="addToCart(this)">+ Add</button></div>
         </div>
-        <div class="menu-item" data-name="Palli Podi" data-p250="115" data-p500="210" data-p1000="400">
-          <img src="assets/PalliKaramPodi_480x.webp" alt="Palli Podi — Homemade Spice Powder by Varaa Pickles" loading="lazy" class="menu-item-img">
+        <diimg src="assets/PalliKaramPodi_480x.webp" alt="Palli Podi — Homemade Spice Powder by Varaa Pickles" loading="lazy" class="menu-item-img">
+          <v class="menu-item" data-name="Palli Podi" data-p250="115" data-p500="210" data-p1000="400">
           <div class="item-header"><div class="item-name">Palli Podi</div><span class="item-tag tag-podi">Podi</span></div>
           <div class="price-row"><span class="price-chip">250g — <strong>₹115</strong></span><span class="price-chip">500g — <strong>₹210</strong></span><span class="price-chip">1kg — <strong>₹400</strong></span></div>
           <div class="item-controls"><select class="size-select"><option value="250">250g — ₹115</option><option value="500">500g — ₹210</option><option value="1000">1kg — ₹400</option></select><button class="add-btn" onclick="addToCart(this)">+ Add</button></div>
