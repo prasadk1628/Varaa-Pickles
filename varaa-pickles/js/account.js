@@ -125,6 +125,29 @@ function formatDate(timestamp) {
   return day + "/" + month + "/" + year;
 }
 
+
+var CART_KEY = "varaa_cart";
+
+function saveCart() {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+  catch(e) {}
+}
+
+function showToast(msg, type) {
+  var t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.className = "show" + (type ? " " + type : "");
+  setTimeout(function() { t.className = ""; }, 3000);
+}
+
+// cart for reorder
+var cart = [];
+try {
+  var _raw = localStorage.getItem(CART_KEY);
+  cart = _raw ? JSON.parse(_raw) : [];
+} catch(e) { cart = []; }
+
 function reorder(orderId) {
   db.collection("orders")
     .doc(orderId)
