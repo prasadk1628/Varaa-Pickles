@@ -11,28 +11,483 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <style>
-    .account-section { padding: 40px; background: var(--dark-card); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 24px; }
-    .account-section h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 12px; }
-    .profile-card { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; }
-    .profile-card img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
-    .profile-info h3 { font-size: 1.2rem; font-weight: 700; color: var(--text-light); margin: 0 0 8px 0; }
-    .profile-info p { color: var(--muted); margin: 4px 0; font-size: 0.95rem; }
-    .order-card { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 16px; }
-    .order-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .order-id { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--gold); }
-    .order-date { color: var(--muted); font-size: 0.9rem; }
-    .order-items { color: var(--text-light); margin: 12px 0; line-height: 1.6; font-size: 0.95rem; }
-    .order-total { font-weight: 700; color: var(--gold); font-size: 1.05rem; margin: 8px 0; }
-    .order-address { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
-    .form-group { margin-bottom: 18px; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 7px; }
-    .form-group input, .form-group textarea { width: 100%; background: rgba(26,10,0,0.6); border: 1px solid var(--border); color: var(--text-light); padding: 11px 14px; border-radius: 8px; font-family: 'Lato', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
-    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
-    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
-    .guest-signin { text-align: center; padding: 80px 40px; background: var(--dark-card); border: 1px solid var(--border); border-radius: 12px; }
-    .guest-signin .signin-icon { font-size: 4rem; margin-bottom: 20px; }
-    .guest-signin h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); margin-bottom: 16px; }
-    .guest-signin p { color: var(--muted); margin-bottom: 30px; font-size: 1.05rem; }
+    /* ── PAGE LAYOUT ── */
+    .account-main {
+      padding: 100px 5% 60px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .page-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 40px;
+    }
+
+    /* ── SECTION CARDS ── */
+    .acc-card {
+      background: var(--dark-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .acc-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ── GUEST SCREEN ── */
+    #guest-area {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .guest-icon { font-size: 4rem; margin-bottom: 20px; display: block; }
+
+    #guest-area h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    #guest-area p {
+      color: var(--muted);
+      margin-bottom: 30px;
+      font-size: 1rem;
+    }
+
+    .google-signin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      color: #333;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    .google-signin-btn:hover { background: #f0f0f0; transform: translateY(-1px); }
+
+    .google-signin-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* ── PROFILE SECTION ── */
+    .profile-layout {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .profile-avatar-wrap { position: relative; flex-shrink: 0; }
+
+    #profile-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-placeholder {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      background: var(--spice);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .profile-details { flex: 1; min-width: 200px; }
+
+    /* View mode */
+    .profile-view-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+
+    .profile-view-email {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .profile-view-phone {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .profile-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+    .edit-btn {
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .edit-btn:hover { background: var(--gold); color: var(--deep); }
+
+    .signout-link {
+      background: transparent;
+      border: 1px solid rgba(248,113,113,0.4);
+      color: #f87171;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .signout-link:hover { background: rgba(248,113,113,0.1); }
+
+    /* Edit mode */
+    #profile-edit-form { display: none; margin-top: 20px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(26,10,0,0.7);
+      border: 1px solid var(--border);
+      color: var(--text-light);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--gold); }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--muted); }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .save-btn {
+      background: var(--spice);
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-right: 10px;
+    }
+
+    .save-btn:hover { background: #d05a12; }
+
+    .cancel-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cancel-btn:hover { border-color: var(--muted); color: var(--text-light); }
+
+    /* ── ADDRESS SECTION ── */
+    .saved-addr-display {
+      background: rgba(212,152,26,0.06);
+      border: 1px solid rgba(212,152,26,0.2);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: var(--text-light);
+      font-size: 0.93rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .addr-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    /* ── ORDERS ── */
+    .order-card {
+      background: rgba(0,0,0,0.25);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .order-card:hover { border-color: rgba(212,152,26,0.35); }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .order-id {
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .order-date { font-size: 0.82rem; color: var(--muted); }
+
+    .order-items-text {
+      color: var(--text-light);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .order-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .order-total-amt {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .order-addr-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .reorder-btn {
+      background: transparent;
+      border: 1.5px solid var(--spice);
+      color: var(--spice);
+      padding: 7px 18px;
+      border-radius: 6px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .reorder-btn:hover { background: var(--spice); color: #fff; }
+
+    /* Status badges */
+    .status-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    .status-pending    { background: rgba(184,76,10,0.15);  color: #fb923c; border: 1px solid rgba(184,76,10,0.3); }
+    .status-confirmed  { background: rgba(26,107,154,0.15); color: #60a5fa; border: 1px solid rgba(26,107,154,0.3); }
+    .status-dispatched { background: rgba(184,134,10,0.15); color: #fbbf24; border: 1px solid rgba(184,134,10,0.3); }
+    .status-delivered  { background: rgba(45,140,78,0.15);  color: #4ade80; border: 1px solid rgba(45,140,78,0.3); }
+    .status-cancelled  { background: rgba(200,50,50,0.15);  color: #f87171; border: 1px solid rgba(200,50,50,0.3); }
+
+    /* ── REVIEW SECTION ── */
+    .review-prompt {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .star-rating {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .star {
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--border);
+      transition: color 0.15s, transform 0.15s;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .star.active, .star.hover { color: var(--gold); transform: scale(1.15); }
+
+    .review-submitted {
+      background: rgba(45,140,78,0.1);
+      border: 1px solid rgba(45,140,78,0.3);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #4ade80;
+      font-size: 0.9rem;
+      display: none;
+      margin-top: 12px;
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2a1200;
+      border: 1px solid var(--gold);
+      color: var(--text-light);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    #toast.show    { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #toast.success { border-color: #4ade80; background: #0a2a14; }
+    #toast.error   { border-color: #f87171; background: #2a0a0a; }
+
+    /* ── FLOATING BUTTONS ── */
+    #back-to-top {
+      position: fixed;
+      bottom: 80px;
+      right: 24px;
+      width: 44px; height: 44px;
+      background: var(--spice);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      transition: background 0.2s;
+    }
+
+    #back-to-top.show { display: flex; }
+    #back-to-top:hover { background: #d05a12; }
+
+    #whatsapp-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 50px; height: 50px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      z-index: 300;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+
+    #whatsapp-float:hover { background: #1ebe5a; transform: scale(1.08); }
+
+    .empty-orders {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 0;
+      font-size: 0.95rem;
+    }
+
+    .empty-orders a { color: var(--gold); text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -48,73 +503,168 @@
       <li><a href="contact.html">Contact</a></li>
     </ul>
     <div class="nav-right">
-      <button class="cart-btn" onclick="toggleCart()">
-        🛒 Cart
-        <span class="cart-badge" id="cart-count">0</span>
-      </button>
       <div id="auth-area">
-        <a href="account.html" class="sign-in-btn" id="account-link" style="display: none;">My Account</a>
-        <button class="sign-in-btn" id="signin-btn" onclick="signInWithGoogle()">Sign In</button>
+        <button class="sign-in-btn" onclick="signInWithGoogle()">Sign In</button>
       </div>
     </div>
   </nav>
 
-  <!-- ── PAGE HEADER ────────────────────────────────────── -->
-  <section style="padding: 120px 5% 60px; text-align: center; background: linear-gradient(135deg, rgba(184,76,10,0.05) 0%, transparent 100%);">
-    <h1 style="font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: var(--text-light); margin-bottom: 16px;">My Account</h1>
-  </section>
+  <!-- ── MAIN ───────────────────────────────────────────── -->
+  <div class="account-main">
 
-  <!-- ── MAIN CONTENT ────────────────────────────────────── -->
-  <section style="padding: 60px 5%; max-width: 1000px; margin: 0 auto;">
-    
-    <!-- Guest Sign In -->
+    <!-- GUEST VIEW -->
     <div id="guest-area">
-      <div class="guest-signin">
-        <div class="signin-icon">🔓</div>
-        <h2>Sign In to Your Account</h2>
-        <p>View your order history, save delivery addresses, and manage your account.</p>
-        <button class="btn-primary" onclick="signInWithGoogle()">Sign In with Google</button>
-      </div>
+      <span class="guest-icon">🔓</span>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);margin-bottom:12px;">Sign In to Your Account</h2>
+      <p style="color:var(--muted);margin-bottom:30px;">View order history, save delivery addresses, and write reviews.</p>
+      <button class="google-signin-btn" onclick="signInWithGoogle()">
+        <svg viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Sign In with Google
+      </button>
     </div>
 
-    <!-- Signed In Content -->
-    <div id="account-area" style="display: none;">
-      
-      <!-- Profile Card -->
-      <div class="account-section">
+    <!-- SIGNED IN VIEW -->
+    <div id="account-area" style="display:none;">
+
+      <h1 class="page-title">My Account</h1>
+      <p class="page-sub">Manage your profile, orders, and delivery details.</p>
+
+      <!-- ── PROFILE CARD ── -->
+      <div class="acc-card">
         <h2>👤 Your Profile</h2>
-        <div class="profile-card">
-          <img id="profile-photo" src="" alt="Profile">
-          <div class="profile-info">
-            <h3 id="profile-name"></h3>
-            <p id="profile-email"></p>
-            <button class="btn-outline" onclick="signOut()" style="margin-top: 12px; padding: 8px 20px; font-size: 0.9rem;">Sign Out</button>
+
+        <!-- View Mode -->
+        <div id="profile-view">
+          <div class="profile-layout">
+            <div class="profile-avatar-wrap">
+              <img id="profile-photo" src="" alt="Profile Photo" onerror="this.style.display='none'">
+              <div class="avatar-placeholder" id="profile-initials" style="display:none;">P</div>
+            </div>
+            <div class="profile-details">
+              <div class="profile-view-name" id="profile-name">—</div>
+              <div class="profile-view-email" id="profile-email">—</div>
+              <div class="profile-view-phone" id="profile-phone-display">📞 No phone saved</div>
+              <div class="profile-actions">
+                <button class="edit-btn" onclick="showEditForm()">✏️ Edit Details</button>
+                <button class="signout-link" onclick="doSignOut()">🚪 Sign Out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Mode -->
+        <div id="profile-edit-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Display Name</label>
+              <input type="text" id="edit-name" placeholder="Your full name">
+              <p class="form-note">This is how your name appears on orders.</p>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="edit-phone" placeholder="+91 XXXXX XXXXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="edit-email" disabled style="opacity:0.5;cursor:not-allowed;">
+            <p class="form-note">Email is linked to your Google account and cannot be changed here.</p>
+          </div>
+          <div style="margin-top:8px;">
+            <button class="save-btn" onclick="saveProfile()">Save Changes</button>
+            <button class="cancel-btn" onclick="hideEditForm()">Cancel</button>
           </div>
         </div>
       </div>
 
-      <!-- My Orders -->
-      <div class="account-section">
-        <h2>📦 My Orders</h2>
-        <div id="orders-list"></div>
+      <!-- ── DEFAULT ADDRESS ── -->
+      <div class="acc-card">
+        <h2>📍 Delivery Address</h2>
+        <div id="saved-addr-display" class="saved-addr-display">
+          <div class="addr-label">Saved Address</div>
+          <div id="saved-addr-text"></div>
+        </div>
+        <div class="form-group">
+          <label>Default Delivery Address</label>
+          <textarea id="addr-field" rows="3" placeholder="House No., Street, Area, City, Pincode..."></textarea>
+        </div>
+        <button class="save-btn" onclick="saveAddress()">Save Address</button>
       </div>
 
-      <!-- Delivery Address -->
-      <div class="account-section">
-        <h2>📍 Delivery Address</h2>
-        <form onsubmit="saveAddress(event)">
-          <div class="form-group">
-            <label for="addr-field">Default Delivery Address</label>
-            <textarea id="addr-field" rows="4" placeholder="House No., Street, Area, City..." required></textarea>
+      <!-- ── MY ORDERS ── -->
+      <div class="acc-card">
+        <h2>📦 My Orders</h2>
+        <div id="orders-list">
+          <div class="empty-orders">Loading your orders...</div>
+        </div>
+      </div>
+
+      <!-- ── WRITE A REVIEW ── -->
+      <div class="acc-card">
+        <h2>⭐ Write a Review</h2>
+        <p class="review-prompt">Enjoyed our pickles? Share your experience to help other customers.</p>
+
+        <div class="form-group">
+          <label>Which product are you reviewing?</label>
+          <select id="review-product">
+            <option value="">— Select a product —</option>
+            <optgroup label="Non-Veg Pickles">
+              <option>Mutton Pickle</option>
+              <option>Chicken Pickle</option>
+              <option>Prawns Pickle</option>
+              <option>Fish Pickle</option>
+              <option>Egg Pickle</option>
+              <option>Keema Pickle</option>
+            </optgroup>
+            <optgroup label="Veg Pickles">
+              <option>Mango Pickle</option>
+              <option>Lemon Pickle</option>
+              <option>Gongura Pickle</option>
+              <option>Garlic Pickle</option>
+              <option>Mixed Veg Pickle</option>
+              <option>Tomato Pickle</option>
+              <option>Ginger Pickle</option>
+            </optgroup>
+            <optgroup label="Podis">
+              <option>Kandi Podi</option>
+              <option>Nuvvula Podi</option>
+              <option>Karivepaku Podi</option>
+              <option>Groundnut Podi</option>
+              <option>Kobbari Podi</option>
+              <option>Palli Podi</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Your Rating</label>
+          <div class="star-rating" id="star-rating">
+            <span class="star" data-val="1" onclick="setRating(1)" onmouseover="hoverRating(1)" onmouseout="resetHover()">★</span>
+            <span class="star" data-val="2" onclick="setRating(2)" onmouseover="hoverRating(2)" onmouseout="resetHover()">★</span>
+            <span class="star" data-val="3" onclick="setRating(3)" onmouseover="hoverRating(3)" onmouseout="resetHover()">★</span>
+            <span class="star" data-val="4" onclick="setRating(4)" onmouseover="hoverRating(4)" onmouseout="resetHover()">★</span>
+            <span class="star" data-val="5" onclick="setRating(5)" onmouseover="hoverRating(5)" onmouseout="resetHover()">★</span>
           </div>
-          <button type="submit" class="btn-primary">Save Address</button>
-        </form>
-        <div id="address-saved" style="margin-top: 16px; color: #4ade80; display: none;">✓ Address saved successfully!</div>
+        </div>
+
+        <div class="form-group">
+          <label>Your Review</label>
+          <textarea id="review-text" rows="4" placeholder="Tell us what you loved about this product..."></textarea>
+        </div>
+
+        <button class="save-btn" onclick="submitReview()">Submit Review</button>
+        <div class="review-submitted" id="review-submitted">
+          ✅ Thank you for your review! It will appear on the product page shortly.
+        </div>
       </div>
 
     </div>
-
-  </section>
+  </div>
 
   <!-- ── FOOTER ──────────────────────────────────────────── -->
   <footer>
@@ -128,55 +678,19 @@
     <p>© 2025 Varaa Pickles, Hyderabad. Handcrafted with ❤️</p>
   </footer>
 
-  <!-- ── CART ────────────────────────────────────────────── -->
-  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
-  <div class="cart-drawer" id="cart-drawer">
-    <div class="cart-header">
-      <h3>🛒 Your Cart</h3>
-      <button class="cart-close" onclick="toggleCart()">✕</button>
-    </div>
-    <div class="cart-items" id="cart-items-list"></div>
-    <div class="cart-footer">
-      <div class="cart-total-row">
-        <span class="cart-total-label">Total</span>
-        <span id="cart-total">₹0</span>
-      </div>
-      <p id="cart-login-note"></p>
-      <button id="checkout-btn" onclick="openOrderModal()" disabled>Place Order</button>
-    </div>
-  </div>
-
-  <!-- ── ORDER MODAL ─────────────────────────────────────– -->
-  <div id="order-modal">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeOrderModal()">✕</button>
-      <h3>Confirm Your Order</h3>
-      <p class="modal-sub">Fill in your delivery details to place the order.</p>
-      <div class="modal-summary" id="modal-summary"></div>
-      <div class="form-group">
-        <label for="addr-input">Delivery Address</label>
-        <textarea id="addr-input" rows="3" placeholder="House No., Street, Area, City..."></textarea>
-      </div>
-      <div class="form-group">
-        <label for="phone-input">Phone Number</label>
-        <input type="tel" id="phone-input" placeholder="+91 XXXXX XXXXX">
-      </div>
-      <button id="confirm-order-btn" onclick="placeOrder()">✓ Place Order</button>
-    </div>
-  </div>
-
   <!-- ── TOAST ───────────────────────────────────────────── -->
   <div id="toast"></div>
-  <!-- ── FLOATING BUTTONS ──────────────────────────────────── -->
+
+  <!-- ── FLOATING BUTTONS ────────────────────────────────── -->
   <button id="back-to-top" onclick="scrollToTop()">▲</button>
   <a id="whatsapp-float" href="https://wa.me/919550509272?text=Hi!%20I%20want%20to%20order%20Varaa%20Pickles." target="_blank">💬</a>
-  <!-- ── SCRIPTS ─────────────────────────────────────────– -->
+
+  <!-- ── SCRIPTS ─────────────────────────────────────────── -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="js/firebase.js"></script>
   <script src="js/auth.js"></script>
-  <script src="js/app.js"></script>
   <script src="js/account.js"></script>
 
 </body>
