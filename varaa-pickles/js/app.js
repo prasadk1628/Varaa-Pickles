@@ -35,7 +35,6 @@ function clearSavedCart() {
 }
 
 // ── CART STATE ──────────────────────────────────────────────
-// Single source of truth — window.cart and cart point to the same array
 window.cart = loadCart();
 var cart = window.cart;
 
@@ -85,9 +84,9 @@ function renderCart() {
   var total = document.getElementById("cart-total");
 
   var totalQty = cart.reduce(function (s, i) { return s + i.qty; }, 0);
-  badge.textContent  = totalQty;
+  badge.textContent   = totalQty;
   badge.style.display = totalQty > 0 ? "flex" : "none";
-  total.textContent  = "₹" + cartTotal();
+  total.textContent   = "₹" + cartTotal();
 
   if (cart.length === 0) {
     list.innerHTML = '<div class="cart-empty"><span class="empty-icon">🫙</span>Your cart is empty.<br>Add some pickles!</div>';
@@ -108,6 +107,15 @@ function renderCart() {
     }).join("");
   }
 
+  // Auto-fill saved address into order modal
+  try {
+    var savedAddr = localStorage.getItem("varaa_default_address");
+    var addrInput = document.getElementById("addr-input");
+    if (savedAddr && addrInput && !addrInput.value) {
+      addrInput.value = savedAddr;
+    }
+  } catch (e) {}
+
   updateCheckoutBtn();
 }
 
@@ -123,6 +131,14 @@ function openOrderModal() {
   var lines = cart.map(function (i) { return i.name + " (" + i.sizeLabel + ") × " + i.qty; }).join(", ");
   document.getElementById("modal-summary").innerHTML =
     "<strong>Order Summary</strong>" + lines + "<br><br>Total: ₹" + cartTotal();
+
+  // Auto-fill saved address
+  try {
+    var savedAddr = localStorage.getItem("varaa_default_address");
+    var addrInput = document.getElementById("addr-input");
+    if (savedAddr && addrInput && !addrInput.value) addrInput.value = savedAddr;
+  } catch (e) {}
+
   document.getElementById("order-modal").classList.add("open");
 }
 
@@ -168,13 +184,13 @@ function placeOrder() {
   var phone = document.getElementById("phone-input").value.trim();
   var user  = auth.currentUser;
 
-  if (!addr)          { showToast("Please enter your delivery address."); return; }
-  if (!phone)         { showToast("Please enter your phone number."); return; }
-  if (!user)          { showToast("Please sign in first."); return; }
-  if (!cart.length)   { showToast("Your cart is empty."); return; }
+  if (!addr)        { showToast("Please enter your delivery address."); return; }
+  if (!phone)       { showToast("Please enter your phone number."); return; }
+  if (!user)        { showToast("Please sign in first."); return; }
+  if (!cart.length) { showToast("Your cart is empty."); return; }
 
-  var confirmBtn       = document.getElementById("confirm-order-btn");
-  confirmBtn.disabled  = true;
+  var confirmBtn         = document.getElementById("confirm-order-btn");
+  confirmBtn.disabled    = true;
   confirmBtn.textContent = "Placing...";
 
   db.collection("orders").add({
@@ -188,7 +204,6 @@ function placeOrder() {
     status:    "pending",
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
   }).then(function () {
-    // Clear cart in-place (never cart = [])
     cart.splice(0, cart.length);
     clearSavedCart();
     renderCart();
@@ -259,10 +274,9 @@ function showOrdersGuest() {
   }
 }
 
-// ── AUTH STATE (customer page) ──────────────────────────────
+// ── AUTH STATE ──────────────────────────────────────────────
 auth.onAuthStateChanged(function (user) {
   renderAuthArea(user);
-  updateNavbarAccountLink(user);
   if (user) {
     showToast("Welcome, " + user.displayName.split(" ")[0] + "! 👋");
     loadUserOrders(user.uid);
@@ -272,20 +286,9 @@ auth.onAuthStateChanged(function (user) {
   updateCheckoutBtn();
 });
 
-function updateNavbarAccountLink(user) {
-  var accountLink = document.getElementById("account-link");
-  var signinBtn = document.getElementById("signin-btn");
-  if (!accountLink || !signinBtn) return;
-  
-  if (user) {
-    accountLink.style.display = "inline-block";
-    signinBtn.style.display = "none";
-  } else {
-    accountLink.style.display = "none";
-    signinBtn.style.display = "inline-block";
-  }
-}
-
+// ── RENDER AUTH AREA ────────────────────────────────────────
+// After login: shows user photo + first name as a link to account.html
+// After logout: shows Sign In button
 function renderAuthArea(user) {
   var area = document.getElementById("auth-area");
   if (!area) return;
@@ -294,19 +297,18 @@ function renderAuthArea(user) {
     return;
   }
   area.innerHTML =
-    '<div class="user-area">' +
-      '<button class="user-btn" onclick="toggleDropdown()">' +
-        '<img src="' + (user.photoURL || "") + '" alt="' + user.displayName + '" onerror="this.style.display=\'none\'">' +
-        '<span class="user-name">' + user.displayName + '</span> ▾' +
-      '</button>' +
-      '<div class="user-dropdown" id="user-dropdown">' +
-        '<button onclick="document.getElementById(\'orders-section\').scrollIntoView({behavior:\'smooth\'}); toggleDropdown(false);">📦 My Orders</button>' +
-        '<button onclick="signOutUser()">🚪 Sign Out</button>' +
-      '</div>' +
-    '</div>';
+    '<a href="account.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;">' +
+      '<img src="' + (user.photoURL || "") + '" ' +
+        'style="width:32px;height:32px;border-radius:50%;border:2px solid var(--gold);" ' +
+        'onerror="this.style.display=\'none\'">' +
+      '<span style="color:var(--text-light);font-size:0.88rem;font-weight:700;' +
+        'max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' +
+        user.displayName.split(" ")[0] +
+      '</span>' +
+    '</a>';
 }
 
-// ── DROPDOWN ────────────────────────────────────────────────
+// ── DROPDOWN (kept for compatibility) ───────────────────────
 function toggleDropdown(force) {
   var dd = document.getElementById("user-dropdown");
   if (!dd) return;
@@ -314,12 +316,6 @@ function toggleDropdown(force) {
   else if (force === true) dd.classList.add("open");
   else                     dd.classList.toggle("open");
 }
-
-document.addEventListener("click", function (e) {
-  var dd = document.getElementById("user-dropdown");
-  if (!dd) return;
-  if (!e.target.closest(".user-area")) dd.classList.remove("open");
-});
 
 // ── TAB SWITCHER ────────────────────────────────────────────
 function showTab(tabId, btn) {
@@ -332,24 +328,19 @@ function showTab(tabId, btn) {
 // ── HAMBURGER MENU ──────────────────────────────────────────
 function toggleNavMenu() {
   var navLinks = document.getElementById("nav-links");
-  if (navLinks) {
-    navLinks.classList.toggle("open");
-  }
+  if (navLinks) navLinks.classList.toggle("open");
 }
 
-// Close menu when a link is clicked
 document.addEventListener("DOMContentLoaded", function () {
   var navLinks = document.getElementById("nav-links");
   if (navLinks) {
     navLinks.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navLinks.classList.remove("open");
-      });
+      link.addEventListener("click", function () { navLinks.classList.remove("open"); });
     });
   }
 });
 
-// ── BACK-TO-TOP BUTTON ──────────────────────────────────────
+// ── BACK TO TOP ─────────────────────────────────────────────
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -357,26 +348,15 @@ function scrollToTop() {
 window.addEventListener("scroll", function () {
   var btn = document.getElementById("back-to-top");
   if (!btn) return;
-  
-  if (window.scrollY > 400) {
-    btn.classList.remove("hide");
-    btn.classList.add("show");
-  } else {
-    btn.classList.add("hide");
-    btn.classList.remove("show");
-  }
+  btn.classList.toggle("show", window.scrollY > 400);
 });
 
-// ── SCROLL REVEAL ANIMATION ─────────────────────────────────
+// ── SCROLL REVEAL ───────────────────────────────────────────
 function initScrollReveal() {
   if (!("IntersectionObserver" in window)) {
-    // Fallback for older browsers
-    document.querySelectorAll(".menu-item").forEach(function (el) {
-      el.classList.add("reveal");
-    });
+    document.querySelectorAll(".menu-item").forEach(function (el) { el.classList.add("reveal"); });
     return;
   }
-  
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
@@ -385,10 +365,8 @@ function initScrollReveal() {
       }
     });
   }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-  
-  document.querySelectorAll(".menu-item").forEach(function (el) {
-    observer.observe(el);
-  });
+
+  document.querySelectorAll(".menu-item").forEach(function (el) { observer.observe(el); });
 }
 
 // ── INIT ────────────────────────────────────────────────────
